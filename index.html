@@ -1,268 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name — Personal Website</title>
-  <meta name="description" content="Portfolio and personal site for Your Name: projects, experience, and contact." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='80'>🌟</text></svg>">
-  <style>
-    :root{
-      --bg: #0b0d10; /* dark by default */
-      --panel: #11151a;
-      --text: #e6edf3;
-      --muted: #9fb0c0;
-      --brand: #5ab0ff;
-      --accent: #9d7dff;
-      --ring: rgba(90,176,255,0.35);
-    }
-    .light{
-      --bg: #f7f9fb;
-      --panel: #ffffff;
-      --text: #0d1117;
-      --muted: #4f5b66;
-      --brand: #2463eb;
-      --accent: #7c3aed;
-      --ring: rgba(36,99,235,0.25);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirumala Sai Bammidi | Portfolio</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      background: var(--bg); color: var(--text); line-height:1.6;
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
 
-    a{color: var(--brand); text-decoration: none}
-    a:hover{text-decoration: underline}
+        /* Navigation Bar */
+        nav {
+            background-color: #2c3e50; /* Dark Blue */
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
 
-    .container{max-width: 1000px; margin:0 auto; padding: 0 1rem}
+        .container {
+            width: 85%;
+            margin: auto;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    header{
-      position: sticky; top:0; z-index:10; backdrop-filter: blur(6px);
-      background: color-mix(in oklab, var(--bg), transparent 25%);
-      border-bottom: 1px solid color-mix(in oklab, var(--muted), transparent 70%);
-    }
-    .nav{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: .8rem 0}
-    .nav a{font-weight:600; opacity:.9}
-    .nav .links{display:flex; gap:1rem; align-items:center}
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
 
-    .btn{
-      display:inline-flex; align-items:center; gap:.5rem; padding:.55rem .9rem; border-radius:999px;
-      border: 1px solid color-mix(in oklab, var(--muted), transparent 65%);
-      background: linear-gradient(180deg, color-mix(in oklab, var(--panel), transparent 0%), color-mix(in oklab, var(--panel), var(--bg) 20%));
-      color:var(--text); text-decoration:none; box-shadow: 0 0 0 .08rem transparent; transition: box-shadow .2s ease, transform .08s ease;
-    }
-    .btn:hover{box-shadow: 0 0 0 .2rem var(--ring); text-decoration:none}
-    .btn:active{transform: translateY(1px)}
+        nav ul li {
+            margin-left: 20px;
+        }
 
-    .hero{padding: 4.5rem 0 2.5rem}
-    .hero-grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:2.5rem; align-items:center}
-    .tag{display:inline-block; font-size:.9rem; padding:.25rem .6rem; border-radius:999px; border:1px solid color-mix(in oklab, var(--muted), transparent 60%); color:var(--muted)}
-    h1{font-size: clamp(2rem, 4vw, 3rem); line-height:1.1; margin:.6rem 0 1rem}
-    p.lead{font-size: clamp(1.05rem, 1.5vw, 1.2rem); color:var(--muted)}
-    .avatar{
-      width: 220px; aspect-ratio:1; border-radius: 24px; border:1px solid color-mix(in oklab, var(--muted), transparent 60%);
-      background: radial-gradient(60% 60% at 30% 30%, color-mix(in oklab, var(--accent), transparent 70%), transparent 40%),
-                  radial-gradient(50% 50% at 70% 70%, color-mix(in oklab, var(--brand), transparent 70%), transparent 40%);
-      display:flex; align-items:center; justify-content:center; font-size:4rem; user-select:none
-    }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
 
-    section{padding: 2.5rem 0}
-    h2{font-size: clamp(1.3rem, 2.5vw, 1.8rem); margin:0 0 1rem}
-    .card{
-      background: var(--panel); border:1px solid color-mix(in oklab, var(--muted), transparent 70%);
-      border-radius: 18px; padding:1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,.18);
-    }
+        nav a:hover {
+            color: #3498db; /* Light Blue */
+        }
 
-    .grid{display:grid; gap:1rem}
-    .grid.cols-3{grid-template-columns: repeat(3, minmax(0,1fr))}
-    .grid.cols-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
 
-    .project{display:flex; flex-direction:column; gap:.6rem}
-    .project h3{margin:.2rem 0}
-    .project .meta{font-size:.9rem; color:var(--muted)}
+        h1, h2 {
+            margin-bottom: 20px;
+        }
 
-    .resume-list{display:grid; gap:.75rem}
-    .resume-item{display:flex; gap:.8rem; align-items:flex-start}
-    .resume-dot{width:.6rem; height:.6rem; border-radius:50%; background:var(--brand); margin-top:.55rem}
+        /* Home Section */
+        #home {
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 100px 20px;
+        }
 
-    .contact-card form{display:grid; gap:.7rem}
-    input, textarea{
-      width:100%; padding:.7rem .9rem; border-radius:12px; border:1px solid color-mix(in oklab, var(--muted), transparent 65%);
-      background: color-mix(in oklab, var(--panel), transparent 0%); color:var(--text);
-    }
-    input:focus, textarea:focus{outline:none; box-shadow: 0 0 0 .2rem var(--ring)}
-    textarea{min-height:120px; resize:vertical}
+        #home h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+        }
 
-    footer{padding: 2rem 0; color:var(--muted); text-align:center}
+        #home p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+        }
 
-    @media (max-width: 900px){
-      .hero-grid{grid-template-columns: 1fr; text-align:center}
-      .avatar{margin: 0 auto}
-      .grid.cols-3{grid-template-columns: 1fr}
-      .grid.cols-2{grid-template-columns: 1fr}
-      .nav .links{display:none}
-    }
-  </style>
+        /* Projects Section */
+        #projects {
+            background-color: #fff;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tag {
+            background-color: #2c3e50;
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Blog Section */
+        #blog {
+            background-color: #f4f4f4;
+        }
+
+        .blog-post {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="container nav" role="navigation" aria-label="Main">
-      <a href="#home" class="btn" aria-label="Go to top">✦ Your Name</a>
-      <nav class="links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#resume">Experience</a>
-        <a href="#contact">Contact</a>
-        <button class="btn" id="themeToggle" type="button" aria-label="Toggle theme">Toggle theme</button>
-      </nav>
-    </div>
-  </header>
 
-  <main id="home" class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <span class="tag">Hello! I'm</span>
-          <h1>Your Name</h1>
-          <p class="lead">A short sentence about what you do — e.g., a propulsion engineering student exploring cryogenic systems and clean energy. I build clear, robust simulations and elegant web tools.</p>
-          <div style="display:flex; gap:.7rem; margin-top:1rem; flex-wrap:wrap">
-            <a class="btn" href="#projects">See projects</a>
-            <a class="btn" href="#contact">Contact me</a>
-            <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
-          </div>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <a href="#home">TSB</a>
+            </div>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contacts.html">Contact</a></li>
+            </ul>
         </div>
-        <div style="display:flex; justify-content:center">
-          <div class="avatar" aria-hidden="true">👋</div>
+    </nav>
+
+    <section id="home">
+        <div class="container" style="display: block;">
+            <h1>Tirumala Sai Bammidi</h1>
+            <p>
+                I am a 2nd year M.Tech student of Cryogenic Engineering at <strong>IIT Kharagpur</strong>. 
+                My work focuses on <strong>cryogenic carbon capture</strong>, particularly the design and analysis of cryogenic heat exchangers and desublimators.
+            </p>
         </div>
-      </div>
     </section>
 
-    <!-- About -->
-    <section id="about">
-      <h2>About</h2>
-      <div class="card">
-        <p>
-          I'm a [role/degree] based in [city]. My interests include [interest 1], [interest 2], and [interest 3]. I enjoy turning complex ideas into straightforward solutions.
-        </p>
-        <p>
-          Outside of work, you'll find me reading, tinkering with side projects, or exploring coffee spots.
-        </p>
-      </div>
-    </section>
-
-    <!-- Projects -->
     <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid cols-3">
-        <article class="card project">
-          <h3>Project One</h3>
-          <p class="meta">Short one-liner about what it does.</p>
-          <p>A concise description of the problem, your approach, and the outcome. Add a link to the code or demo.</p>
-          <p>
-            <a href="#" class="btn" aria-label="Open Project One">View</a>
-          </p>
-        </article>
-        <article class="card project">
-          <h3>Project Two</h3>
-          <p class="meta">What makes it special.</p>
-          <p>Highlight a technical challenge you solved or a measurable improvement you achieved.</p>
-          <p>
-            <a href="#" class="btn" aria-label="Open Project Two">View</a>
-          </p>
-        </article>
-        <article class="card project">
-          <h3>Project Three</h3>
-          <p class="meta">Stack • Tools • Year</p>
-          <p>Keep it short. Use screenshots or GIFs when you host this for extra impact.</p>
-          <p>
-            <a href="#" class="btn" aria-label="Open Project Three">View</a>
-          </p>
-        </article>
-      </div>
-    </section>
+        <div class="container" style="display: block;">
+            <h2>Projects</h2>
+            <p>Here is a selection of my work in engineering and finance.</p>
+            
+            <div class="project-grid">
+                <div class="card">
+                    <span class="tag">Quantitative Finance</span>
+                    <h3>Algorithmic Trading Strategy</h3>
+                    <p>
+                        Developed a mean-reversion trading strategy using Python (Pandas/NumPy). Backtested on historical stock data to analyze Sharpe ratios and maximum drawdown.
+                    </p>
+                    <br>
+                    <a href="#" style="color:#3498db; text-decoration:none;">View details &rarr;</a>
+                </div>
 
-    <!-- Experience -->
-    <section id="resume">
-      <h2>Experience</h2>
-      <div class="card">
-        <div class="resume-list">
-          <div class="resume-item">
-            <div class="resume-dot"></div>
-            <div>
-              <strong>Role @ Company</strong> — 2024–Present<br>
-              <span class="meta">One or two bullets about your impact and results.</span>
+                <div class="card">
+                    <span class="tag">Quantitative Finance</span>
+                    <h3>Black-Scholes Option Pricing</h3>
+                    <p>
+                        Implemented the Black-Scholes model in C++ to calculate European call and put option prices and Greeks (Delta, Gamma, Theta).
+                    </p>
+                    <br>
+                    <a href="#" style="color:#3498db; text-decoration:none;">View details &rarr;</a>
+                </div>
+
+                <div class="card">
+                    <span class="tag">Cryogenic Engineering</span>
+                    <h3>Desublimator Design Analysis</h3>
+                    <p>
+                        Simulation and thermodynamic analysis of a cryogenic desublimator for CO2 capture, optimizing heat transfer surface area.
+                    </p>
+                    <br>
+                    <a href="#" style="color:#3498db; text-decoration:none;">View details &rarr;</a>
+                </div>
             </div>
-          </div>
-          <div class="resume-item">
-            <div class="resume-dot"></div>
-            <div>
-              <strong>Degree / Program</strong> — University, 2021–2025<br>
-              <span class="meta">Relevant coursework: Thermodynamics, Heat Transfer, Numerical Methods.</span>
+        </div>
+    </section>
+
+    <section id="blog">
+        <div class="container" style="display: block;">
+            <h2>Blog</h2>
+            
+            <div class="blog-post">
+                <h3>Introduction to Cryogenic Carbon Capture</h3>
+                <small>Posted on December 8, 2025</small>
+                <p>
+                    Carbon capture is essential for a sustainable future. In this post, I discuss the thermodynamics behind desublimation...
+                </p>
+                <a href="blogs/intro_to_CCC.html" style="color:#3498db;">Read More</a>
             </div>
-          </div>
+
+            <div class="blog-post">
+                <h3>Stochastic Calculus for Engineers</h3>
+                <small>Posted on November 15, 2025</small>
+                <p>
+                    Bridging the gap between engineering mathematics and financial modeling...
+                </p>
+                <a href="#" style="color:#3498db;">Read More</a>
+            </div>
+
         </div>
-      </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="grid cols-2">
-        <div class="card contact-card">
-          <form action="mailto:you@example.com" method="post" enctype="text/plain">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" placeholder="Your name" required>
+    <footer>
+        <p>&copy; 2025 Tirumala Sai Bammidi. All Rights Reserved.</p>
+    </footer>
 
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" required>
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Say hi!"></textarea>
-
-            <button class="btn" type="submit">Send</button>
-          </form>
-        </div>
-        <div class="card">
-          <p><strong>Elsewhere</strong></p>
-          <p>
-            <a href="#">GitHub</a> ·
-            <a href="#">LinkedIn</a> ·
-            <a href="#">Twitter</a>
-          </p>
-          <p class="meta">Prefer email? <a href="mailto:you@example.com">you@example.com</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">© <span id="year"></span> Your Name. All rights reserved.</div>
-  </footer>
-
-  <script>
-    // Set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Theme toggle
-    const toggle = document.getElementById('themeToggle');
-    const root = document.documentElement;
-    const saved = localStorage.getItem('theme');
-    if(saved === 'light') root.classList.add('light');
-    toggle.addEventListener('click', () => {
-      root.classList.toggle('light');
-      localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
-    });
-
-    // Smooth scroll for internal links
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const target = document.querySelector(a.getAttribute('href'));
-        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
-      });
-    });
-  </script>
 </body>
 </html>
